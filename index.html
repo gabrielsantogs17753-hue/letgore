@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="stylesheet" href="style.css">
+  <title>instagram_gb</title>
+
+  <!-- Google Fonts: Syne (display) + DM Sans (body) -->
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+
+</head>
+<body>
+
+<!-- Textura de ruído -->
+<div class="noise" aria-hidden="true"></div>
+
+<!-- Ícones decorativos flutuando no fundo -->
+<div class="deco-icons" aria-hidden="true" id="decoIcons"></div>
+
+<!-- Toast de redirecionamento -->
+<div class="toast" id="toast" role="status" aria-live="polite">
+  <div class="toast-dot"></div>
+  <div>
+    <div class="toast-text">Bem-vindo! 👋</div>
+    <div class="toast-sub">Redirecionando...</div>
+  </div>
+</div>
+
+<!-- Conteúdo principal -->
+<main class="page">
+  <div class="card" role="main">
+
+    <!-- Logo & Título -->
+    <div class="logo-wrap">
+      <div class="logo-icon" aria-hidden="true">
+        <!-- Ícone de câmera estilizado (SVG inline) -->
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <rect x="2" y="6" width="20" height="15" rx="3"/>
+          <circle cx="12" cy="13.5" r="3.5"/>
+          <path d="M9 6l1.5-2.5h3L15 6"/>
+          <circle cx="18" cy="9.5" r="1" fill="white" stroke="none"/>
+        </svg>
+      </div>
+      <h1 class="logo-name">instagram_gb</h1>
+      <p class="logo-tagline">Conecte-se com quem importa</p>
+    </div>
+
+    <!-- Formulário de Login -->
+    <form id="loginForm" novalidate>
+
+      <!-- Campo Usuário -->
+      <div class="form-group">
+        <label class="form-label" for="username">Usuário</label>
+        <div class="input-wrap">
+          <span class="input-icon" aria-hidden="true">
+            <!-- Ícone de pessoa -->
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+                 stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="8" r="4"/>
+              <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/>
+            </svg>
+          </span>
+          <input
+            class="form-input"
+            type="text"
+            id="username"
+            name="username"
+            placeholder="Seu nome de usuário"
+            autocomplete="username"
+            spellcheck="false"
+          />
+        </div>
+      </div>
+
+      <!-- Campo Senha -->
+      <div class="form-group">
+        <label class="form-label" for="password">Senha</label>
+        <div class="input-wrap">
+          <span class="input-icon" aria-hidden="true">
+            <!-- Ícone de cadeado -->
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+                 stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="5" y="11" width="14" height="10" rx="2"/>
+              <path d="M8 11V7a4 4 0 0 1 8 0v4"/>
+            </svg>
+          </span>
+          <input
+            class="form-input"
+            type="password"
+            id="password"
+            name="password"
+            placeholder="Sua senha"
+            autocomplete="current-password"
+          />
+          <!-- Botão mostrar/ocultar senha -->
+          <button
+            type="button"
+            class="toggle-pass"
+            id="togglePass"
+            aria-label="Mostrar ou ocultar senha"
+          >
+            <!-- Olho aberto (padrão) -->
+            <svg id="eyeOpen" width="18" height="18" viewBox="0 0 24 24" fill="none"
+                 stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/>
+              <circle cx="12" cy="12" r="3"/>
+            </svg>
+            <!-- Olho fechado (oculto) -->
+            <svg id="eyeClosed" width="18" height="18" viewBox="0 0 24 24" fill="none"
+                 stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                 style="display:none">
+              <path d="M17.94 17.94A10.94 10.94 0 0 1 12 19C5 19 1 12 1 12a18.07 18.07 0 0 1 5.06-5.94"/>
+              <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/>
+              <line x1="1" y1="1" x2="23" y2="23"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Botão Entrar -->
+      <button type="submit" class="btn-login" id="btnLogin">
+        <span>Entrar</span>
+      </button>
+
+    </form>
+
+    <!-- Divisor -->
+    <div class="divider"><span>ou</span></div>
+
+    <!-- Links auxiliares -->
+    <div class="bottom-links">
+      <a href="#">Esqueci minha senha</a>
+      <span class="sep">•</span>
+      <a href="#">Criar conta</a>
+    </div>
+
+  </div>
+
+  <!-- Rodapé -->
+  <footer class="footer">
+    <p>© 2025 instagram_gb — Todos os direitos reservados</p>
+  </footer>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>

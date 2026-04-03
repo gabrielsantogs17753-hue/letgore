@@ -1,0 +1,450 @@
+ /* =========================================
+       RESET & BASE
+    ========================================= */
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --grad-a: #f5515f;
+      --grad-b: #c24af7;
+      --grad-c: #fa8231;
+      --grad-d: #f7971e;
+      --card-bg: rgba(255, 255, 255, 0.07);
+      --card-border: rgba(255, 255, 255, 0.15);
+      --text-primary: #ffffff;
+      --text-muted: rgba(255,255,255,0.55);
+      --input-bg: rgba(255,255,255,0.08);
+      --input-border: rgba(255,255,255,0.18);
+      --input-focus: rgba(255,255,255,0.35);
+      --radius: 16px;
+      --radius-sm: 10px;
+      --transition: 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    html, body {
+      min-height: 100vh;
+      font-family: 'DM Sans', sans-serif;
+      color: var(--text-primary);
+      overflow-x: hidden;
+    }
+
+    /* =========================================
+       ANIMATED GRADIENT BACKGROUND
+    ========================================= */
+    body {
+      background: linear-gradient(135deg,
+        #1a0533 0%,
+        #3b0764 20%,
+        #6b0f4e 40%,
+        #91280a 70%,
+        #2d0b4e 100%
+      );
+      background-attachment: fixed;
+      position: relative;
+    }
+
+    /* Animated mesh blobs */
+    body::before,
+    body::after {
+      content: '';
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.45;
+      pointer-events: none;
+      z-index: 0;
+      animation: blobFloat 8s ease-in-out infinite alternate;
+    }
+    body::before {
+      width: 60vw; height: 60vw;
+      background: radial-gradient(circle, #c24af7 0%, transparent 70%);
+      top: -15vw; left: -15vw;
+    }
+    body::after {
+      width: 50vw; height: 50vw;
+      background: radial-gradient(circle, #f5515f 0%, transparent 70%);
+      bottom: -10vw; right: -10vw;
+      animation-delay: -4s;
+    }
+
+    @keyframes blobFloat {
+      0%   { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(5vw, 5vw) scale(1.1); }
+    }
+
+    /* Noise overlay for texture */
+    .noise {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      opacity: 0.035;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      background-repeat: repeat;
+      background-size: 200px;
+    }
+
+    /* =========================================
+       LAYOUT WRAPPER
+    ========================================= */
+    .page {
+      position: relative;
+      z-index: 2;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px 48px;
+    }
+
+    /* =========================================
+       FLOATING ICONS DECO
+    ========================================= */
+    .deco-icons {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+    .deco-icon {
+      position: absolute;
+      font-size: 1.6rem;
+      opacity: 0.08;
+      animation: floatUp linear infinite;
+    }
+
+    @keyframes floatUp {
+      0%   { transform: translateY(110vh) rotate(0deg); opacity: 0; }
+      10%  { opacity: 0.08; }
+      90%  { opacity: 0.08; }
+      100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+    }
+
+    /* =========================================
+       CARD
+    ========================================= */
+    .card {
+      width: 100%;
+      max-width: 420px;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 28px;
+      padding: 44px 36px 40px;
+      backdrop-filter: blur(28px) saturate(150%);
+      -webkit-backdrop-filter: blur(28px) saturate(150%);
+      box-shadow:
+        0 0 0 1px rgba(255,255,255,0.05) inset,
+        0 32px 80px rgba(0,0,0,0.45),
+        0 0 60px rgba(194,74,247,0.15);
+      animation: cardIn 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    @keyframes cardIn {
+      from { opacity: 0; transform: translateY(32px) scale(0.97); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* =========================================
+       LOGO / HEADER
+    ========================================= */
+    .logo-wrap {
+      text-align: center;
+      margin-bottom: 32px;
+    }
+
+    .logo-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 68px; height: 68px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, var(--grad-a), var(--grad-b), var(--grad-c));
+      box-shadow: 0 8px 32px rgba(245,81,95,0.4), 0 0 0 4px rgba(255,255,255,0.08);
+      margin: 0 auto 14px;
+      position: relative;
+      overflow: hidden;
+      animation: pulseLogo 3s ease-in-out infinite;
+    }
+    .logo-icon::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, transparent 40%, rgba(255,255,255,0.15) 100%);
+    }
+
+    @keyframes pulseLogo {
+      0%, 100% { box-shadow: 0 8px 32px rgba(245,81,95,0.4), 0 0 0 4px rgba(255,255,255,0.08); }
+      50%       { box-shadow: 0 8px 48px rgba(194,74,247,0.6), 0 0 0 6px rgba(255,255,255,0.12); }
+    }
+
+    .logo-icon svg {
+      width: 36px; height: 36px;
+      fill: none;
+      stroke: #fff;
+      stroke-width: 2.2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      position: relative;
+      z-index: 1;
+    }
+
+    .logo-name {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.65rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      background: linear-gradient(90deg, #fff 0%, #f8b4f8 50%, #ffd6a5 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .logo-tagline {
+      font-size: 0.78rem;
+      font-weight: 300;
+      color: var(--text-muted);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-top: 4px;
+    }
+
+    /* =========================================
+       FORM
+    ========================================= */
+    .form-group {
+      margin-bottom: 16px;
+      position: relative;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 7px;
+    }
+
+    .input-wrap {
+      position: relative;
+    }
+
+    .input-icon {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: rgba(255,255,255,0.3);
+      pointer-events: none;
+      transition: color var(--transition);
+      display: flex;
+    }
+
+    .input-wrap:focus-within .input-icon {
+      color: rgba(255,255,255,0.75);
+    }
+
+    .form-input {
+      width: 100%;
+      background: var(--input-bg);
+      border: 1px solid var(--input-border);
+      border-radius: var(--radius-sm);
+      padding: 13px 14px 13px 42px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.95rem;
+      color: #fff;
+      outline: none;
+      transition: border-color var(--transition), background var(--transition), box-shadow var(--transition);
+    }
+
+    .form-input::placeholder {
+      color: rgba(255,255,255,0.25);
+    }
+
+    .form-input:focus {
+      border-color: var(--input-focus);
+      background: rgba(255,255,255,0.12);
+      box-shadow: 0 0 0 3px rgba(194,74,247,0.2);
+    }
+
+    /* Mostrar/ocultar senha */
+    .toggle-pass {
+      position: absolute;
+      right: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: rgba(255,255,255,0.3);
+      padding: 4px;
+      display: flex;
+      transition: color var(--transition);
+    }
+    .toggle-pass:hover { color: rgba(255,255,255,0.75); }
+
+    /* =========================================
+       BOTÃO ENTRAR
+    ========================================= */
+    .btn-login {
+      width: 100%;
+      margin-top: 24px;
+      padding: 15px;
+      border: none;
+      border-radius: var(--radius-sm);
+      background: linear-gradient(90deg, var(--grad-a) 0%, var(--grad-b) 50%, var(--grad-c) 100%);
+      background-size: 200% auto;
+      color: #fff;
+      font-family: 'Syne', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      transition: background-position var(--transition), box-shadow var(--transition), transform 0.15s;
+      box-shadow: 0 6px 28px rgba(245,81,95,0.35);
+    }
+    .btn-login:hover {
+      background-position: right center;
+      box-shadow: 0 10px 40px rgba(194,74,247,0.5);
+      transform: translateY(-1px);
+    }
+    .btn-login:active {
+      transform: translateY(1px);
+      box-shadow: 0 4px 16px rgba(245,81,95,0.3);
+    }
+    /* Shimmer no botão */
+    .btn-login::after {
+      content: '';
+      position: absolute;
+      top: 0; left: -75%;
+      width: 50%; height: 100%;
+      background: linear-gradient(120deg, transparent, rgba(255,255,255,0.2), transparent);
+      transform: skewX(-20deg);
+      transition: left 0.6s ease;
+    }
+    .btn-login:hover::after { left: 130%; }
+
+    .btn-login span {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* =========================================
+       DIVIDER
+    ========================================= */
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 24px 0 20px;
+    }
+    .divider::before,
+    .divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: rgba(255,255,255,0.12);
+    }
+    .divider span {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    /* =========================================
+       LINKS INFERIORES
+    ========================================= */
+    .bottom-links {
+      text-align: center;
+      margin-top: 20px;
+    }
+    .bottom-links a {
+      color: rgba(255,255,255,0.45);
+      font-size: 0.8rem;
+      text-decoration: none;
+      transition: color var(--transition);
+    }
+    .bottom-links a:hover { color: #fff; }
+    .bottom-links .sep { margin: 0 8px; opacity: 0.3; }
+
+    /* =========================================
+       TOAST / MENSAGEM DE REDIRECIONAMENTO
+    ========================================= */
+    .toast {
+      position: fixed;
+      bottom: 28px;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background: rgba(30,10,50,0.92);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 50px;
+      padding: 14px 26px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      backdrop-filter: blur(20px);
+      box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+      opacity: 0;
+      transition: opacity 0.4s, transform 0.4s cubic-bezier(0.16,1,0.3,1);
+      pointer-events: none;
+      z-index: 100;
+      white-space: nowrap;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+    .toast-dot {
+      width: 10px; height: 10px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #f5515f, #c24af7);
+      flex-shrink: 0;
+      animation: dotPulse 1s ease-in-out infinite;
+    }
+    @keyframes dotPulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50%       { transform: scale(1.4); opacity: 0.7; }
+    }
+    .toast-text {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: #fff;
+    }
+    .toast-sub {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    /* =========================================
+       FOOTER
+    ========================================= */
+    .footer {
+      text-align: center;
+      margin-top: 28px;
+      font-size: 0.72rem;
+      color: rgba(255,255,255,0.22);
+      letter-spacing: 0.04em;
+      animation: cardIn 1s ease both;
+      animation-delay: 0.3s;
+    }
+
+    /* =========================================
+       RESPONSIVIDADE
+    ========================================= */
+    @media (max-width: 480px) {
+      .card {
+        padding: 36px 24px 32px;
+        border-radius: 22px;
+      }
+      .logo-name { font-size: 1.45rem; }
+    }
